@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.mo
+*.pot
+
+# Django
+backend/staticfiles/
+backend/media/
+backend/var/
+*.sqlite3
+local_settings.py
+
+# Node
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/*.tsbuildinfo
+npm-debug.log*
+.pnpm-debug.log*
+
+# Env and secrets
+.env
+.env.local
+.env.*.local
+backend/.env
+!.env.example
+
+# Docker / IDE
+.idea/
+.vscode/
+*.log
+.DS_Store
+docker-compose.override.yml
+*.pem
+
+# OS
+Thumbs.db
