@@ -21,6 +21,8 @@ htmlcov/
 backend/staticfiles/
 backend/media/
 backend/var/
+media/
+var/
 *.sqlite3
 local_settings.py
 

@@ -13,6 +13,7 @@
 
 - Python 3.12
 - Node.js 22
+- PostgreSQL 16
 - Docker и Docker Compose — для полного стека
 
 ## Быстрый старт в Docker
@@ -33,9 +34,17 @@ docker compose up --build
 docker compose exec api python manage.py createsuperuser
 ```
 
-`DATABASE_URL` в `.env.example` для Docker не нужен: Compose поднимает Postgres сам.
+Compose поднимает Postgres сам и передаёт API внутренний `DATABASE_URL`.
 
-## Локальный запуск API без Docker
+## Локальный запуск API без полного Docker
+
+Сначала поднимите Postgres:
+
+```bash
+docker compose up -d postgres
+```
+
+Затем API:
 
 ```bash
 cd backend
@@ -48,7 +57,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Без `DATABASE_URL` API использует SQLite.
+`DATABASE_URL` по умолчанию указывает на `127.0.0.1:5433`.
 
 Витрина:
 
@@ -61,6 +70,7 @@ npm run dev
 ## Тесты
 
 ```bash
+docker compose up -d postgres
 cd backend && pytest
 cd frontend && npm test -- --run
 ```
@@ -86,4 +96,4 @@ python manage.py sync_1c --guid <guid-категории>
 
 ## Что не хранится в репозитории
 
-Файл `.env`, база SQLite, загруженные изображения и дампы ответов 1С остаются только на машине разработчика.
+Файл `.env`, загруженные изображения и дампы ответов 1С остаются только на машине разработчика. Данные каталога хранятся в PostgreSQL.
